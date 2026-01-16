@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CareBot</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="navbar">
+    <a href="/">Home</a>
+    <a href="/chatbot">CareBot</a>
+    <a href="/qr">QR Access</a>
+</div>
+
+<div class="container">
+    <h2>CareBot 🤖</h2>
+    <p>
+        Ask general health-related questions.
+        <br><em>This chatbot does not replace professional medical advice.</em>
+    </p>
+
+    <div class="chat-box">
+        <input id="message" placeholder="Type your question here">
+        <button onclick="send()">Send</button>
+    </div>
+
+    <div id="reply" class="chat-response"></div>
+</div>
+
+<script>
+function send() {
+    fetch("/chat", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            message: document.getElementById("message").value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("reply").innerText = data.reply;
+    });
+}
+</script>
+
+</body>
+</html>
